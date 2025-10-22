@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:15
+    container_name: springUserManagment-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: user_management
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: springUserManagment_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@bank.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+
+  tomcat:
+    image: tomcat:10.1
+    container_name: UserManagment_tomcat
+    ports:
+      - "8081:8080"
+      - "8000:8000" # Expose debug port
+    depends_on:
+      - db
+    environment:
+      - JPDA_ADDRESS=*:8000
+      - JPDA_TRANSPORT=dt_socket
+    command: catalina.sh jpda run
+    volumes:
+      - ./src/main/webapp:/usr/local/tomcat/webapps/SpringUserManagmentSys
+      - ./target/classes:/usr/local/tomcat/webapps/SpringUserManagmentSys/WEB-INF/classes
+      - ./target/user-management/WEB-INF/lib:/usr/local/tomcat/webapps/SpringUserManagmentSys/WEB-INF/lib
+
+volumes:
+  db_data:
