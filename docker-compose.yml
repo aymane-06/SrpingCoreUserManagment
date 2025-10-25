@@ -1,10 +1,10 @@
 services:
   db:
     image: postgres:15
-    container_name: springUserManagment-db
+    container_name: springUserManagment_db
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
       POSTGRES_DB: user_management
     ports:
       - "5432:5432"

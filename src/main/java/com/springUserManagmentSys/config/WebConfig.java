@@ -16,7 +16,7 @@ import static com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS
 
 @Configuration
 @EnableWebMvc
-@ComponentScan(basePackages = "com.springUserManagmentSys.controller")
+@ComponentScan(basePackages = "com.springUserManagmentSys.controller,com.springUserManagmentSys.exception")
 public class WebConfig implements WebMvcConfigurer {
 
 
